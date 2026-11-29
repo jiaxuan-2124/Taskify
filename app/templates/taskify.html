@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taskify – Create account</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] },
+          colors: {
+            ink: '#0F172A',
+            paper: '#FAFBFF',
+            brand: { DEFAULT: '#4F46E5', dark: '#4338CA' },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="min-h-screen bg-paper font-sans text-ink antialiased">
+  <main class="grid min-h-screen lg:grid-cols-2">
+
+    <!-- Left: brand panel -->
+    <section class="relative hidden flex-col border-r border-slate-200 p-12 text-ink lg:flex"
+      style="background: linear-gradient(145deg, #EEF2FF 0%, #E0F2FE 100%);">
+      <div class="relative flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-brand text-white">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12l5 5L20 7" />
+          </svg>
+        </span>
+        <span class="text-xl font-extrabold tracking-tight">Taskify</span>
+      </div>
+
+      <div class="relative flex flex-1 items-center justify-center pb-24">
+        <div class="w-full max-w-md">
+          <h1 class="text-4xl font-extrabold leading-tight tracking-tight">Your team's daily work, in one place.</h1>
+          <p class="mt-4 max-w-sm text-slate-600">Create an account to add tasks, set priorities and due dates, and see
+            what is left to finish today.</p>
+
+          <!-- Decorative sample task list -->
+          <ul class="mt-10 space-y-3" aria-hidden="true">
+            <li class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+              <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-white">
+                <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12l5 5L20 7" />
+                </svg>
+              </span>
+              <span class="text-sm text-slate-400 line-through">Send weekly report</span>
+            </li>
+            <li class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+              <span class="h-5 w-5 rounded-full border-2 border-slate-300"></span>
+              <span class="text-sm font-medium text-slate-800">Prepare client meeting</span>
+              <span
+                class="ml-auto rounded border border-red-100 bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700">High</span>
+            </li>
+            <li class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+              <span class="h-5 w-5 rounded-full border-2 border-slate-300"></span>
+              <span class="text-sm font-medium text-slate-800">Review team feedback</span>
+              <span
+                class="ml-auto rounded border border-amber-100 bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">Medium</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="relative text-sm text-slate-500">BITS3423 · Information Technology Security</p>
+    </section>
+
+    <!-- Right: registration form -->
+    <section class="flex items-center justify-center px-6 py-12">
+      <div class="w-full max-w-md">
+
+        <div class="mb-8 flex items-center gap-3 lg:hidden">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-white">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12l5 5L20 7" />
+            </svg>
+          </span>
+          <span class="text-lg font-extrabold tracking-tight">Taskify</span>
+        </div>
+
+        <h2 class="text-3xl font-extrabold tracking-tight">Create your account</h2>
+        <p class="mt-2 text-slate-600">It takes less than a minute.</p>
+
+        <!-- Server-side error area (e.g. duplicate account). Flask can fill this in. -->
+        <div id="formError" role="alert"
+          class="mt-6 hidden rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"></div>
+
+        <!--
+          Field names match the USERS table in the ERD: username, email, password.
+          The server hashes the password (Werkzeug) into password_hash and sets
+          user_id and created_at itself.
+        -->
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div role="alert" class="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+          {{ messages[0] }}
+        </div>
+        {% endif %}
+        {% endwith %}
+        <form id="registerForm" method="POST" action="/register" novalidate class="mt-6 space-y-5">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+          <!-- Username -->
+          <div>
+            <label for="username" class="mb-1.5 block text-sm font-semibold">Username</label>
+            <input id="username" name="username" type="text" maxlength="30" autocomplete="username" required
+              aria-describedby="usernameHelp usernameError"  value="{{ request.form.get('username', '') }}"
+              class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" />
+            <p id="usernameHelp" class="mt-1.5 text-xs text-slate-500">3–30 characters: letters, numbers and
+              underscores.</p>
+            <p id="usernameError" class="mt-1.5 hidden text-xs font-medium text-red-700"></p>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email" class="mb-1.5 block text-sm font-semibold">Work email</label>
+            <input id="email" name="email" type="email" maxlength="120" autocomplete="email" required
+              aria-describedby="emailError"  value="{{ request.form.get('username', '') }}"
+              class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" />
+            <p id="emailError" class="mt-1.5 hidden text-xs font-medium text-red-700"></p>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label for="password" class="mb-1.5 block text-sm font-semibold">Password</label>
+            <div class="relative">
+              <input id="password" name="password" type="password" maxlength="128" autocomplete="new-password" required
+                aria-describedby="passwordRules passwordError"
+                class="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-4 pr-16 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" />
+              <button type="button" id="togglePassword" aria-controls="password"
+                class="absolute inset-y-0 right-0 px-4 text-sm font-semibold text-brand hover:text-brand-dark focus:outline-none focus-visible:underline">Show</button>
+            </div>
+
+            <!-- Strength bar -->
+            <div class="mt-3 flex gap-1" aria-hidden="true">
+              <span class="strength-seg h-1.5 flex-1 rounded-full bg-slate-200"></span>
+              <span class="strength-seg h-1.5 flex-1 rounded-full bg-slate-200"></span>
+              <span class="strength-seg h-1.5 flex-1 rounded-full bg-slate-200"></span>
+              <span class="strength-seg h-1.5 flex-1 rounded-full bg-slate-200"></span>
+            </div>
+
+            <ul id="passwordRules" class="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-500">
+              <li data-rule="length">At least 8 characters</li>
+              <li data-rule="upper">One uppercase letter</li>
+              <li data-rule="lower">One lowercase letter</li>
+              <li data-rule="number">One number</li>
+            </ul>
+            <p id="passwordError" class="mt-1.5 hidden text-xs font-medium text-red-700"></p>
+          </div>
+
+          <!-- Confirm password (checked in the browser only, not submitted) -->
+          <div>
+            <label for="confirmPassword" class="mb-1.5 block text-sm font-semibold">Confirm password</label>
+            <input id="confirmPassword" type="password" name="confirm_password" maxlength="128"
+              autocomplete="new-password" required aria-describedby="confirmError"
+              class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" />
+            <p id="confirmError" class="mt-1.5 hidden text-xs font-medium text-red-700"></p>
+          </div>
+
+          <button type="submit"
+            class="w-full rounded-lg bg-brand px-4 py-3 font-bold text-white shadow-sm transition hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+            Create account
+          </button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-slate-600">
+          Already have an account?
+          <a href="/login" class="font-semibold text-brand hover:text-brand-dark hover:underline">Log in</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('registerForm');
+    const fields = {
+      username: document.getElementById('username'),
+      email: document.getElementById('email'),
+      password: document.getElementById('password'),
+      confirm: document.getElementById('confirmPassword'),
+    };
+    const errorBoxes = {
+      username: document.getElementById('usernameError'),
+      email: document.getElementById('emailError'),
+      password: document.getElementById('passwordError'),
+      confirm: document.getElementById('confirmError'),
+    };
+
+    // ---- Validation rules (the server must repeat these checks) ----
+    const USERNAME_RE = /^[A-Za-z0-9_]{3,30}$/;
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const passwordRules = {
+      length: (v) => v.length >= 8,
+      upper: (v) => /[A-Z]/.test(v),
+      lower: (v) => /[a-z]/.test(v),
+      number: (v) => /\d/.test(v),
+    };
+
+    function validators() {
+      return {
+        username: (v) => USERNAME_RE.test(v) ? '' : 'Use 3–30 letters, numbers or underscores.',
+        email: (v) => EMAIL_RE.test(v) ? '' : 'Enter a valid email address, like name@company.com.',
+        password: (v) => Object.values(passwordRules).every((r) => r(v)) ? '' : 'Password does not meet all the requirements.',
+        confirm: (v) => v === fields.password.value && v !== '' ? '' : 'Passwords do not match.',
+      };
+    }
+
+    function showError(name, message) {
+      const input = fields[name];
+      const box = errorBoxes[name];
+      box.textContent = message;                 // textContent, never innerHTML
+      box.classList.toggle('hidden', !message);
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      input.classList.toggle('border-red-500', !!message);
+      input.classList.toggle('border-slate-300', !message);
+    }
+
+    function validateField(name) {
+      const message = validators()[name](fields[name].value.trim() === fields[name].value || name === 'password' || name === 'confirm'
+        ? fields[name].value : fields[name].value.trim());
+      showError(name, message);
+      return !message;
+    }
+
+    // ---- Password checklist + strength bar ----
+    const segments = document.querySelectorAll('.strength-seg');
+    const strengthColors = ['bg-red-500', 'bg-orange-400', 'bg-yellow-400', 'bg-emerald-500'];
+
+    function updatePasswordFeedback() {
+      const value = fields.password.value;
+      let passed = 0;
+      document.querySelectorAll('#passwordRules li').forEach((li) => {
+        const ok = passwordRules[li.dataset.rule](value);
+        if (ok) passed++;
+        li.classList.toggle('text-brand', ok);
+        li.classList.toggle('font-semibold', ok);
+        li.classList.toggle('text-slate-500', !ok);
+        li.textContent = (ok ? '✓ ' : '') + li.textContent.replace(/^✓ /, '');
+      });
+      segments.forEach((seg, i) => {
+        seg.classList.remove(...strengthColors, 'bg-slate-200');
+        seg.classList.add(i < passed ? strengthColors[passed - 1] : 'bg-slate-200');
+      });
+    }
+
+    fields.password.addEventListener('input', () => {
+      updatePasswordFeedback();
+      if (fields.confirm.value) validateField('confirm');
+    });
+
+    // Validate each field once the user leaves it
+    Object.keys(fields).forEach((name) => {
+      fields[name].addEventListener('blur', () => { if (fields[name].value) validateField(name); });
+      fields[name].addEventListener('input', () => {
+        if (fields[name].getAttribute('aria-invalid') === 'true') validateField(name);
+      });
+    });
+
+    // ---- Show / hide password ----
+    const toggleBtn = document.getElementById('togglePassword');
+    toggleBtn.addEventListener('click', () => {
+      const show = fields.password.type === 'password';
+      fields.password.type = show ? 'text' : 'password';
+      fields.confirm.type = show ? 'text' : 'password';
+      toggleBtn.textContent = show ? 'Hide' : 'Show';
+    });
+
+    // ---- Form-level error (e.g. duplicate account returned by the server) ----
+    const formError = document.getElementById('formError');
+    function showFormError(message) {
+      formError.textContent = message;
+      formError.classList.toggle('hidden', !message);
+    }
+
+    // ---- Submit ----
+    form.addEventListener('submit', (event) => {
+      showFormError('');
+      const results = Object.keys(fields).map(validateField);
+      if (results.includes(false)) {
+        event.preventDefault();
+        const firstInvalid = Object.values(fields).find((f) => f.getAttribute('aria-invalid') === 'true');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+      // Trim username and email before sending
+      fields.username.value = fields.username.value.trim();
+      fields.email.value = fields.email.value.trim();
+      // Valid: the form posts to /register (Flask). Duplicate username/email must be
+      // rejected by the server, which can re-render this page with an error message,
+      // or call showFormError('Username or email is already in use.')
+    });
+
+    // Show a server error passed in the URL, e.g. /register?error=duplicate
+    if (new URLSearchParams(location.search).get('error') === 'duplicate') {
+      showFormError('That username or email is already in use. Try a different one or log in.');
+    }
+  </script>
+</body>
+
+</html>
