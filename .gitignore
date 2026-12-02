@@ -8,7 +8,8 @@
 .LSOverride
 
 # Icon must end with two \r
-Icon
+Icon
+
 
 # Thumbnails
 ._*
@@ -360,5 +361,20 @@ pyrightconfig.json
 # Ignore all local history of files
 .history
 .ionide
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE
+.vscode/
+.idea/
 
 # End of https://www.toptal.com/developers/gitignore/api/node,python,macos,visualstudiocode
