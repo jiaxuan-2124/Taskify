@@ -1,5 +1,6 @@
 import os
 from dotenv import load_dotenv
+from datetime import timedelta
 load_dotenv()
 class Config:
     SECRET_KEY = os.environ["SECRET_KEY"]                      
@@ -11,3 +12,5 @@ class Config:
     SESSION_COOKIE_SECURE = (
         os.environ.get("SESSION_COOKIE_SECURE", "false").lower() == "true"
     )
+
+    PERMANENT_SESSION_LIFETIME = timedelta(minutes=30)
