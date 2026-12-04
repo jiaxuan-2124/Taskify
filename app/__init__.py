@@ -13,7 +13,11 @@ def create_app():
     csrf.init_app(app)
 
     from .routes.register import bp as register_bp
+    from .routes.login import bp as login_bp
+    from .routes.dashboard import bp as dashboard_bp
     app.register_blueprint(register_bp)
+    app.register_blueprint(login_bp)
+    app.register_blueprint(dashboard_bp)
 
     with app.app_context():
         db.create_all()

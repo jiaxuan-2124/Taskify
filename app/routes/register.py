@@ -53,8 +53,9 @@ def register():
             flash("Username or email already in use.")
             return render_template("taskify.html"), 409
 
-        return redirect(url_for("register.register"))  # change to login later
-
+        flash("Account created. Please log in.", "success")
+        return redirect(url_for("login.login"))
+    
     return render_template("taskify.html")
 
 @bp.route("/")

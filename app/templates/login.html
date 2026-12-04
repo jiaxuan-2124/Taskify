@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taskify – Log in</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] },
+          colors: {
+            ink: '#0F172A',
+            paper: '#FAFBFF',
+            brand: { DEFAULT: '#4F46E5', dark: '#4338CA' },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="min-h-screen bg-paper font-sans text-ink antialiased">
+  <main class="flex min-h-screen items-center justify-center px-6 py-12"
+    style="background: linear-gradient(145deg, #EEF2FF 0%, #E0F2FE 100%);">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+
+      <div class="mb-8 flex items-center gap-3">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-white">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12l5 5L20 7" />
+          </svg>
+        </span>
+        <span class="text-lg font-extrabold tracking-tight">Taskify</span>
+      </div>
+
+      <h1 class="text-3xl font-extrabold tracking-tight">Log in</h1>
+      <p class="mt-2 text-slate-600">Welcome back. Enter your details to see your tasks.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+      <div role="alert"
+        class="mt-6 rounded-lg border px-4 py-3 text-sm {{ 'border-emerald-200 bg-emerald-50 text-emerald-800' if category == 'success' else 'border-red-200 bg-red-50 text-red-800' }}">
+        {{ message }}
+      </div>
+      {% endfor %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('login.login', next=request.args.get('next')) }}" class="mt-6 space-y-5">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div>
+          <label for="identifier" class="mb-1.5 block text-sm font-semibold">Username or email</label>
+          <input id="identifier" name="identifier" type="text" maxlength="120" autocomplete="username" required
+            autofocus value="{{ identifier }}"
+            class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" />
+        </div>
+
+        <div>
+          <label for="password" class="mb-1.5 block text-sm font-semibold">Password</label>
+          <div class="relative">
+            <input id="password" name="password" type="password" maxlength="128" autocomplete="current-password"
+              required
+              class="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-4 pr-16 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" />
+            <button type="button" id="togglePassword" aria-controls="password"
+              class="absolute inset-y-0 right-0 px-4 text-sm font-semibold text-brand hover:text-brand-dark focus:outline-none focus-visible:underline">Show</button>
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full rounded-lg bg-brand px-4 py-3 font-bold text-white shadow-sm transition hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">
+          Log in
+        </button>
+      </form>
+
+      <p class="mt-6 text-center text-sm text-slate-600">
+        New to Taskify?
+        <a href="{{ url_for('register.register') }}"
+          class="font-semibold text-brand hover:text-brand-dark hover:underline">Create an account</a>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const pw = document.getElementById('password');
+    const btn = document.getElementById('togglePassword');
+    btn.addEventListener('click', () => {
+      const show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+    });
+  </script>
+</body>
+
+</html>
